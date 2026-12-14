@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "apk-base64/**"
+      - "version.txt"
       - ".github/workflows/publicar-apk.yml"
 permissions:
   contents: write
@@ -12,22 +13,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Reconstruir y verificar APK v2.8
+      - name: Reconstruir y verificar APK
         run: |
           cat apk-base64/part-*.txt | tr -d '\n' | base64 -d > RutaMX.apk
-          echo "05f946bd34637417c98bb31ec0196efd6f4ac8a347fe84f098e1fd65fed5da43  RutaMX.apk" | sha256sum -c -
+          echo "$(cat apk-base64/sha256.txt)  RutaMX.apk" | sha256sum -c -
           ls -l RutaMX.apk
+          echo "VERSION=$(cat version.txt)" >> $GITHUB_ENV
       - name: Guardar APK en el repo
         run: |
-          rm -f test-binario.bin
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- RutaMX.apk test-binario.bin
-          git diff --cached --quiet || git commit -m "RutaMX v2.8 APK"
+          git add RutaMX.apk
+          git diff --cached --quiet || git commit -m "RutaMX $VERSION APK"
           git push
-      - name: Publicar release v2.8
+      - name: Publicar release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v2.8 >/dev/null 2>&1 || gh release create v2.8 --title "RutaMX v2.8" --notes "RutaMX v2.8 (versionCode 19)."
-          gh release upload v2.8 RutaMX.apk --clobber
+          gh release view "$VERSION" >/dev/null 2>&1 || gh release create "$VERSION" --title "RutaMX $VERSION" --notes "RutaMX $VERSION"
+          gh release upload "$VERSION" RutaMX.apk --clobber
