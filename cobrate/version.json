@@ -1,7 +1,7 @@
 {
   "versionCode": 7,
   "versionName": "1.6-pre",
-  "apkUrl": "https://github.com/juanbarron/rutamx-descargas/releases/download/cobrate-v1.6-pre/CobrateMX.apk",
+  "apkUrl": "https://github.com/juanbarron/rutamx-descargas/releases/download/cobrate-v1.6-pre/RutaMX.apk",
   "exeUrl": "https://github.com/juanbarron/rutamx-descargas/releases/tag/cobrate-v1.6-pre",
   "notas": "Actualización desde la misma app, soporte WhatsApp 444 386 6771 y conexión real a la nube.",
   "sha256": "8074ce235b8174e7557c5940800f8b5f4b6165123683e0680043d3058542b3fa"
